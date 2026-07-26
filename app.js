@@ -123,7 +123,21 @@
     return data;
   }
 
+  function injectNotice() {
+    if (document.querySelector('.bt-notice')) return;
+    var bar = document.createElement('div');
+    bar.className = 'bt-notice';
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">' +
+      '<path d="M12 2 L22 20 H2 Z" fill="none" stroke="#8a6d1f" stroke-width="2" stroke-linejoin="round"/>' +
+      '<line x1="12" y1="9" x2="12" y2="14" stroke="#8a6d1f" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="12" cy="17" r="1.3" fill="#8a6d1f"/></svg>' +
+      '<span><strong>Under construction.</strong> We\'re setting up the shop — products and links are being finalized.</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+
   window.addEventListener('DOMContentLoaded', function () {
+    injectNotice();
     load().then(function () {
       document.querySelectorAll('[data-product-grid]').forEach(renderGrid);
       document.querySelectorAll('[data-category-tabs]').forEach(function (t) {

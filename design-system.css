@@ -223,4 +223,13 @@ a:hover{color:var(--color-link-hover);}
 
 /* Page-level spacing helpers */
 .bt-page-head{padding:var(--space-7) 0 var(--space-4);}
+
+/* Site notice banner (e.g. "Under construction") — on-brand warning tone */
+.bt-notice{display:flex;align-items:center;justify-content:center;gap:var(--space-3);
+  padding:var(--space-3) var(--space-5);background:var(--color-warning-soft);
+  color:#8a6d1f;border-bottom:1px solid var(--color-warning);font-family:var(--font-body);
+  font-size:var(--text-body-s);line-height:var(--leading-normal);text-align:center;}
+.bt-notice svg{flex-shrink:0;}
+.bt-notice strong{font-weight:var(--weight-semibold);}
+@media (max-width:560px){.bt-notice{font-size:var(--text-caption);padding:var(--space-2) var(--space-4);}}
 .bt-page-head h1{font-size:var(--text-display-l);margin:0;}
