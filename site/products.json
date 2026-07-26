@@ -1,0 +1,71 @@
+{
+  "etsyShopUrl": "https://www.etsy.com/shop/benttailstudio",
+  "shippingNote": "Printed to order, ships in 3–5 business days",
+  "products": [
+    {
+      "slug": "player-caddy",
+      "name": "Player Caddy",
+      "price": 22.00,
+      "currency": "USD",
+      "category": "Play accessories",
+      "badge": "New",
+      "photo": "assets/products/player-caddy.jpg",
+      "etsyUrl": "https://www.etsy.com/listing/000000000/player-caddy",
+      "description": "One tray per seat: a dice well, a card-hand slot, and a resource counter dial, all in a single printed piece. Snaps to the next player's caddy so the whole table stays organized without loose trays sliding around.",
+      "features": [
+        "Sold in sets of 2 or 4 — one per player",
+        "Magnetic edges, compatible with the token tray line",
+        "Rotating dial tracks 0–20, no loose tokens to lose or knock over",
+        "Printed to order, ships in 3–5 business days"
+      ]
+    },
+    {
+      "slug": "sleeve-caddy",
+      "name": "Sleeve Caddy",
+      "price": 19.00,
+      "currency": "USD",
+      "category": "Storage",
+      "badge": null,
+      "photo": "assets/products/sleeve-caddy.jpg",
+      "etsyUrl": "https://www.etsy.com/listing/000000000/sleeve-caddy",
+      "description": "A slim caddy that keeps card sleeves upright and sorted on the table, so players can grab the right deck without knocking over the pile.",
+      "features": [
+        "Holds standard and premium card sleeves",
+        "Modular slots grow with your collection",
+        "Printed to order, ships in 3–5 business days"
+      ]
+    },
+    {
+      "slug": "modular-shelf-riser",
+      "name": "Modular Shelf Riser",
+      "price": 16.00,
+      "currency": "USD",
+      "category": "Storage",
+      "badge": null,
+      "photo": "assets/products/modular-shelf-riser.jpg",
+      "etsyUrl": "https://www.etsy.com/listing/000000000/modular-shelf-riser",
+      "description": "Stackable display risers that lift boxes and books so the whole shelf reads at a glance. Snap them together to build the footprint you need.",
+      "features": [
+        "Stackable, tool-free assembly",
+        "Fits board-game box footprints",
+        "Printed to order, ships in 3–5 business days"
+      ]
+    },
+    {
+      "slug": "convention-travel-case",
+      "name": "Convention Travel Case",
+      "price": 34.00,
+      "currency": "USD",
+      "category": "Travel",
+      "badge": null,
+      "photo": "assets/products/convention-travel-case.jpg",
+      "etsyUrl": "https://www.etsy.com/listing/000000000/convention-travel-case",
+      "description": "A padded case built for hauling a squad's gear to conventions and game nights — compartments for minis, dice, and tokens, with a carry handle that won't quit.",
+      "features": [
+        "Padded compartments for minis, dice, and tokens",
+        "Reinforced carry handle",
+        "Printed to order, ships in 3–5 business days"
+      ]
+    }
+  ]
+}

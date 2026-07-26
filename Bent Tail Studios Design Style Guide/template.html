@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bent Tail Studio</title>
+  <link rel="stylesheet" href="design-system.css">
+</head>
+<body>
+  <!-- Sticky header (copy to every storefront page) -->
+  <header class="bt-header">
+    <img src="assets/bent-tail-logo.png" alt="Bent Tail" style="height:26px">
+    <nav class="bt-nav">
+      <a class="bt-nav-link" href="index.html">Shop</a>
+      <span class="bt-nav-link is-active">New releases</span>
+      <a class="bt-nav-link" href="#">About</a>
+      <a class="bt-nav-link" href="#">Journal</a>
+    </nav>
+    <div style="display:flex;gap:18px">
+      <span class="bt-nav-link">🔍</span>
+      <span class="bt-nav-link">👤</span>
+      <a class="bt-nav-link" href="cart.html">🛍 <span class="bt-badge bt-badge--sale">2</span></a>
+    </div>
+  </header>
+
+  <main class="bt-container bt-section">
+    <h1>Precision-printed for the table.</h1>
+    <p class="muted">3D-printed dice towers, terrain, and organizers, designed and printed in our studio.</p>
+
+    <button class="bt-btn bt-btn--primary">Shop new releases</button>
+    <button class="bt-btn bt-btn--ghost">Our story</button>
+
+    <!-- Product grid example -->
+    <section class="bt-section">
+      <div class="bt-grid">
+        <div class="bt-card">
+          <div class="bt-image-slot">Drop product photo</div>
+          <div style="padding:16px">
+            <h3>Dice Tower</h3>
+            <span class="mono">$24.00</span>
+            <span class="bt-badge bt-badge--new">New</span>
+          </div>
+        </div>
+        <!-- copy .bt-card block for more products -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark footer (copy to every page) -->
+  <footer class="bt-footer">
+    <div class="bt-container" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+      <div><strong>Bent Tail Studio</strong><br><span class="muted">3D-printed board game accessories.</span></div>
+      <div><a href="#">Shop</a><br><a href="#">New releases</a></div>
+      <div><a href="#">Etsy</a><br><a href="#">Instagram</a></div>
+      <div><a href="#">About</a><br><a href="#">Journal</a><br><a href="#">Contact</a></div>
+    </div>
+    <div class="bt-container muted" style="border-top:1px solid var(--color-border-strong);margin-top:24px;padding-top:16px;font-size:var(--text-caption)">
+      © 2026 Bent Tail Studio · Free shipping on orders over $50.
+    </div>
+  </footer>
+</body>
+</html>

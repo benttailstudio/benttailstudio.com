@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/styles.css">
+  <script src="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/_ds_bundle.js"></script>
+  <script src="./image-slot.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    body{margin:0;background:#fff}
+    a{color:var(--color-brand);text-decoration:none}
+    a:hover{color:var(--color-brand-hover, #81A1C1)}
+    .bt-nav-link{cursor:pointer;color:var(--color-ink);transition:color 160ms ease;text-decoration:none}
+    .bt-nav-link:hover{color:var(--color-brand)}
+  </style>
+</helmet>
+
+<div style="max-width:1280px;margin:0 auto">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid var(--color-border);position:sticky;top:0;background:#fff;z-index:10">
+    <a href="Storefront Home.dc.html"><img src="assets/bent-tail-logo.png" alt="Bent Tail" style="height:26px;display:block"></a>
+    <nav style="display:flex;align-items:center;gap:28px;font-family:var(--font-body);font-size:var(--text-body-m);font-weight:var(--weight-medium)">
+      <a class="bt-nav-link" style="color:var(--color-brand)" href="Shop.dc.html">Shop</a>
+      <a class="bt-nav-link" href="Storefront Home.dc.html#new">New releases</a>
+      <span class="bt-nav-link">About</span>
+      <span class="bt-nav-link">Journal</span>
+    </nav>
+    <div style="display:flex;align-items:center;gap:18px">
+      <i data-lucide="search" style="width:19px;height:19px;color:var(--color-ink)"></i>
+      <i data-lucide="user" style="width:19px;height:19px;color:var(--color-ink)"></i>
+      <a href="Cart.dc.html" style="position:relative;display:flex">
+        <i data-lucide="shopping-bag" style="width:19px;height:19px;color:var(--color-ink)"></i>
+        <span style="position:absolute;top:-7px;right:-8px;background:var(--color-accent);color:#fff;font-size:10px;font-family:var(--font-mono);width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center">2</span>
+      </a>
+    </div>
+  </header>
+
+  <section style="padding:36px 40px 64px">
+    <h1 style="font-family:var(--font-display);font-weight:700;font-size:var(--text-display-l);color:var(--color-ink);margin:0 0 18px">Shop all</h1>
+    <div style="margin-bottom:24px">
+      <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Tabs" tabs="{{ categories }}" active="{{ activeCategory }}" onChange="{{ setCategory }}" hint-size="100%,42px"></x-import>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:20px">
+      <sc-for list="{{ filteredProducts }}" as="p" hint-placeholder-count="8">
+        <a href="{{ p.href }}" style="display:flex;flex-direction:column;gap:9px;cursor:pointer;text-decoration:none">
+          <div style="position:relative;aspect-ratio:4/5;border-radius:var(--radius-m);overflow:hidden;background:var(--color-surface)">
+            <image-slot id="{{ p.slotId }}" shape="rect" placeholder="{{ p.name }}" style="width:100%;height:100%"></image-slot>
+            <sc-if value="{{ p.badge }}" hint-placeholder-val="{{ true }}">
+              <span style="position:absolute;top:9px;left:9px">
+                <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Badge" tone="{{ p.badgeTone }}" hint-size="auto,20px">{{ p.badge }}</x-import>
+              </span>
+            </sc-if>
+          </div>
+          <div>
+            <div style="font-size:var(--text-body-m);color:var(--color-ink);font-weight:var(--weight-medium)">{{ p.name }}</div>
+            <div style="font-size:var(--text-body-s);color:var(--color-text-muted);font-family:var(--font-mono)">{{ p.price }}</div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <footer style="background:var(--color-ink);color:var(--color-canvas);padding:36px 40px;font-family:var(--font-body);display:flex;justify-content:space-between;margin-top:8px">
+    <div>
+      <img src="assets/bent-tail-logo-dark.png" alt="Bent Tail" style="height:20px;margin-bottom:8px">
+      <div style="font-size:var(--text-body-s);opacity:0.7">Precision-printed tabletop accessories, designed and made in our studio.</div>
+    </div>
+    <div style="display:flex;gap:44px;font-size:var(--text-body-s)">
+      <div><div style="opacity:0.5;margin-bottom:9px">Shop</div><div style="display:flex;flex-direction:column;gap:6px"><span>New releases</span><span>Best sellers</span><span>Sale</span></div></div>
+      <div><div style="opacity:0.5;margin-bottom:9px">Find us</div><div style="display:flex;flex-direction:column;gap:6px"><span>Etsy shop</span><span>Instagram</span></div></div>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { activeCategory: 'All' };
+  componentDidMount() { if (window.lucide) window.lucide.createIcons(); }
+  componentDidUpdate() { if (window.lucide) window.lucide.createIcons(); }
+  renderVals() {
+    const products = [
+      { name: 'Modular Dice Tower', price: '$48.00', badge: 'Sale', badgeTone: 'accent', slotId: 'shop-p1', category: 'Dice towers', href: 'Product Detail.dc.html' },
+      { name: 'Miniature Display Case', price: '$32.00', badge: null, badgeTone: null, slotId: 'shop-p2', category: 'Miniature cases', href: 'Product Detail.dc.html' },
+      { name: 'Card Organizer Insert', price: '$28.00', badge: null, badgeTone: null, slotId: 'shop-p3', category: 'Organizers', href: 'Product Detail.dc.html' },
+      { name: 'Terrain Tile Set', price: '$34.00', badge: 'New', badgeTone: 'success', slotId: 'shop-p4', category: 'Terrain', href: 'Product Detail.dc.html' },
+      { name: 'Stacking Miniature Trays', price: '$26.00', badge: null, badgeTone: null, slotId: 'shop-p5', category: 'Miniature cases', href: 'Product Detail.dc.html' },
+      { name: 'Battlements Terrain Set', price: '$42.00', badge: 'New', badgeTone: 'success', slotId: 'shop-p6', category: 'Terrain', href: 'Product Detail.dc.html' },
+      { name: 'Dual-Chamber Dice Tower', price: '$54.00', badge: 'Sale', badgeTone: 'accent', slotId: 'shop-p7', category: 'Dice towers', href: 'Product Detail.dc.html' },
+      { name: 'Deck Box Organizer', price: '$18.00', badge: null, badgeTone: null, slotId: 'shop-p8', category: 'Organizers', href: 'Product Detail.dc.html' },
+    ];
+    const categories = ['All', ...new Set(products.map(p => p.category))];
+    const activeCategory = this.state.activeCategory;
+    const filteredProducts = activeCategory === 'All' ? products : products.filter(p => p.category === activeCategory);
+    return { categories, activeCategory, filteredProducts, setCategory: (c) => this.setState({ activeCategory: c }) };
+  }
+}
+
+</script>
+</body>
+</html>

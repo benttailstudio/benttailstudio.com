@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story — Bent Tail</title>
+<meta name="description" content="The story behind Bent Tail: named for Malachai, a black Manx cat with a naturally bent tail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-ink: #2E3440;
+    --color-snow: #ECEFF4;
+    --color-brand: #5E81AC;
+    --color-brand-hover: #81A1C1;
+    --color-arctic: #88C0D0;
+    --color-accent: #D08770;
+    --color-success: #A3BE8C;
+    --color-text-muted: #6B7688;
+    --color-border: #E3E7EE;
+    --font-display: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'Source Code Pro', monospace;
+    --radius-s: 6px;
+    --radius-m: 10px;
+    --radius-l: 16px;
+    --radius-pill: 999px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fff; color: var(--color-ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  button { font-family: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; border-bottom: 1px solid var(--color-border); position: sticky; top: 0; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); z-index: 20; }
+  .logo-mark { display: flex; align-items: center; gap: 2px; }
+  nav.main-nav { display: flex; align-items: center; gap: 30px; font-family: var(--font-body); font-size: 15px; font-weight: 500; }
+  nav.main-nav a { color: var(--color-ink); transition: color 160ms ease; position: relative; }
+  nav.main-nav a:hover { color: var(--color-brand); }
+  nav.main-nav a.active { color: var(--color-brand); }
+  .header-icons { display: flex; align-items: center; gap: 20px; }
+  .header-icons a, .header-icons button { background: none; border: none; padding: 0; display: flex; color: var(--color-ink); }
+  .cart-wrap { position: relative; }
+  .cart-count { position: absolute; top: -7px; right: -8px; background: var(--color-accent); color: #fff; font-size: 10px; font-family: var(--font-mono); width: 15px; height: 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  @media (max-width: 860px) { nav.main-nav { display: none; } header { padding: 16px 20px; } }
+  .btn { font-family: var(--font-body); font-weight: 600; font-size: 15px; padding: 13px 26px; border-radius: var(--radius-m); border: none; display: inline-flex; align-items: center; justify-content: center; transition: background 160ms ease, color 160ms ease, border-color 160ms ease; }
+  .btn-primary { background: var(--color-brand); color: #fff; }
+  .btn-primary:hover { background: var(--color-brand-hover); }
+  .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.55); }
+  .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+  .btn-ghost-dark { background: transparent; color: var(--color-ink); border: 1px solid var(--color-border); }
+  .btn-ghost-dark:hover { border-color: var(--color-ink); }
+  footer { background: var(--color-ink); color: var(--color-snow); margin-top: 8px; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding: 56px 40px 40px; }
+  @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  .footer-brand { display: flex; flex-direction: column; gap: 14px; }
+  .footer-brand p { font-size: 14px; opacity: 0.7; max-width: 280px; line-height: 1.5; margin: 0; }
+  .footer-col { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+  .footer-col .col-label { opacity: 0.5; text-transform: uppercase; letter-spacing: 0.04em; font-size: 11px; margin-bottom: 2px; }
+  .footer-col a { opacity: 0.85; transition: opacity 140ms ease; }
+  .footer-col a:hover { opacity: 1; text-decoration: underline; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding: 18px 40px; display: flex; justify-content: space-between; font-size: 12px; opacity: 0.5; flex-wrap: wrap; gap: 8px; }
+
+
+  .about-hero { padding: 64px 40px 40px; max-width: 760px; margin: 0 auto; text-align: center; }
+  .about-hero h1 { font-family: var(--font-display); font-weight: 800; font-size: 40px; color: var(--color-ink); margin: 0 0 16px; }
+  .about-hero p.lede { font-size: 18px; color: var(--color-text-muted); line-height: 1.6; margin: 0; }
+  .about-body { max-width: 700px; margin: 0 auto; padding: 20px 40px 72px; font-size: 16px; line-height: 1.75; color: var(--color-ink); }
+  .about-body p { margin: 0 0 22px; }
+  .about-signature { display: flex; align-items: center; gap: 16px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--color-border); }
+  .about-signature .tailmark { width: 44px; height: 44px; border-radius: 50%; background: var(--color-snow); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .about-signature .names { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--color-ink); }
+  .about-signature .roles { font-size: 13px; color: var(--color-text-muted); }
+
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo-mark" aria-label="Bent Tail home">
+    <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bent Tail" style="height:28px;width:auto">
+      <text x="60" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#2E3440">B</text>
+      <text x="132" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#2E3440">e</text>
+      <text x="198" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#2E3440">n</text>
+      <text x="266" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#2E3440">t</text>
+      <text x="365" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#2E3440">T</text>
+      <text x="435" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#2E3440">a</text>
+      <text x="500" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#2E3440">i</text>
+      <path d="M 566 170 L 566 128 L 584 116 L 580 100" fill="none" stroke="#88C0D0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="580" cy="100" r="8" fill="#88C0D0"/>
+    </svg>
+  </a>
+
+  <nav class="main-nav">
+    <a href="shop.html">Shop</a>
+    <a href="index.html#new">New releases</a>
+    <a href="about.html" class="active">About</a>
+  </nav>
+
+  <div class="header-icons">
+    <button aria-label="Search">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <a href="cart.html" class="cart-wrap" aria-label="Cart, 2 items">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">2</span>
+    </a>
+  </div>
+</header>
+
+<section class="about-hero">
+  <h1>Our story starts with a bent tail.</h1>
+  <p class="lede">Every Bent Tail piece carries the name — and the shape — of a cat who followed one of us everywhere for eighteen years.</p>
+</section>
+
+<section class="about-body">
+  <p>Bent Tail is named for Malachai — a black Manx cat born with a naturally bent tail. He showed up as a roommate's cat's housemate and never really left; he followed his person everywhere, like a dog, famously unbothered even the day a squirrel walked up and drank from his water bowl while he lay right beside it. He made a distinctive "meep," like a mallard's call, which earned him the nickname "Murph" — a name that stuck with him for the rest of his life.</p>
+
+  <p>Approaching Christmas 2002, all Natalie wanted was Malachai with a bow on his head. On Christmas morning, that's exactly what she got — Malachai wearing a bow, his vet vaccine pamphlet standing in as makeshift "adoption papers." She cried.</p>
+
+  <p>Malachai stayed for eighteen years — through roommates, living alone, school, and a wedding. The night Natalie and Tim got married, Tim formally "adopted" Malachai too, with downloaded adoption papers of his own — a moment their friends still joke may have meant more than the wedding itself.</p>
+
+  <p>Natalie has an exact replica of Malachai's left front paw print tattooed on her wrist. And his memory is built into the wordmark itself: the curl on the final "l" in "Tail" traces the shape of his own bent tail.</p>
+
+  <p>That's the spirit behind everything we print — pieces with character, built to last, made for the people (and the games) you love spending time with.</p>
+
+  <div class="about-signature">
+    <div class="tailmark">
+      <svg viewBox="0 0 40 40" width="26" height="26"><path d="M 10 30 L 10 18 Q 10 10 18 8 L 26 6" fill="none" stroke="#88C0D0" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="6" r="3.5" fill="#88C0D0"/></svg>
+    </div>
+    <div>
+      <div class="names">Natalie &amp; Tim Mills</div>
+      <div class="roles">Founders, Bent Tail — Lynnwood, WA</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bent Tail" style="height:22px;width:auto">
+      <text x="60" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#ECEFF4">B</text>
+      <text x="132" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#ECEFF4">e</text>
+      <text x="198" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#ECEFF4">n</text>
+      <text x="266" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#ECEFF4">t</text>
+      <text x="365" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#ECEFF4">T</text>
+      <text x="435" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#ECEFF4">a</text>
+      <text x="500" y="170" font-family="Poppins, sans-serif" font-weight="700" font-size="100" fill="#ECEFF4">i</text>
+      <path d="M 566 170 L 566 128 L 584 116 L 580 100" fill="none" stroke="#88C0D0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="580" cy="100" r="8" fill="#88C0D0"/>
+    </svg>
+      <p>Precision-printed tabletop accessories, designed and made in our studio.</p>
+    </div>
+    <div class="footer-col">
+      <div class="col-label">Shop</div>
+      <a href="shop.html">All products</a>
+      <a href="index.html#new">New releases</a>
+    </div>
+    <div class="footer-col">
+      <div class="col-label">Find us</div>
+      <a href="#">Etsy shop</a>
+      <a href="#">Instagram</a>
+    </div>
+    <div class="footer-col">
+      <div class="col-label">Studio</div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom wrap" style="padding-left:0;padding-right:0;margin:0 40px">
+    <span>&copy; 2026 Bent Tail</span>
+    <span>Printed to order, ships in 3–5 business days</span>
+  </div>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/styles.css">
+  <script src="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/_ds_bundle.js"></script>
+  <script src="./image-slot.js"></script>
+  <style>
+    body{margin:0;background:#fff}
+    a{color:var(--color-brand);text-decoration:none}
+    a:hover{color:var(--color-brand-hover, #81A1C1)}
+    .bt-nav-link{cursor:pointer;color:var(--color-ink);text-decoration:none}
+  </style>
+</helmet>
+
+<div style="max-width:1280px;margin:0 auto">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid var(--color-border)">
+    <a href="Storefront Home.dc.html"><img src="assets/bent-tail-logo.png" alt="Bent Tail" style="height:26px;display:block"></a>
+    <nav style="display:flex;gap:28px;font-family:var(--font-body);font-size:var(--text-body-m);font-weight:var(--weight-medium)">
+      <a class="bt-nav-link" href="Shop.dc.html">Shop</a>
+      <span class="bt-nav-link">About</span>
+    </nav>
+    <a href="Cart.dc.html" style="color:var(--color-ink)">Cart</a>
+  </header>
+
+  <section style="padding:44px 48px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start">
+    <image-slot id="pdp-hero" shape="rounded" radius="16" placeholder="Drop a product photo" style="width:100%;aspect-ratio:4/5"></image-slot>
+    <div>
+      <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Badge" tone="accent" hint-size="auto,20px">Sale</x-import>
+      <h1 style="font-family:var(--font-display);font-weight:700;font-size:var(--text-display-l);color:var(--color-ink);margin:10px 0 6px">Modular Dice Tower</h1>
+      <div style="font-family:var(--font-mono);font-size:var(--text-body-l);color:var(--color-ink);margin-bottom:20px">$48.00</div>
+      <p style="font-family:var(--font-body);color:var(--color-text-muted);line-height:var(--leading-normal);margin-bottom:24px;max-width:440px">Printed in durable PETG and hand-finished in our studio. Stacking chambers slow and randomize each roll; the tray snaps on for quiet dice retrieval at the table.</p>
+      <div style="display:flex;gap:12px;margin-bottom:32px">
+        <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Button" variant="primary" hint-size="auto,44px">Add to cart</x-import>
+        <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Button" variant="ghost" hint-size="auto,44px">♡ Save</x-import>
+      </div>
+      <div style="padding-top:20px;border-top:1px solid var(--color-border);font-family:var(--font-body);font-size:var(--text-body-s);color:var(--color-text-muted);display:flex;flex-direction:column;gap:6px">
+        <div>Printed to order, ships in 3–5 business days</div>
+        <div>Free returns within 30 days</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/styles.css">
+  <script src="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/_ds_bundle.js"></script>
+  <script src="./image-slot.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>body{margin:0;background:#fff} a{color:var(--color-brand);text-decoration:none} a:hover{color:var(--color-brand-hover,#81A1C1)}</style>
+</helmet>
+
+<div style="max-width:1280px;margin:0 auto">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid var(--color-border)">
+    <a href="Storefront Home.dc.html"><img src="assets/bent-tail-logo.png" alt="Bent Tail" style="height:26px;display:block"></a>
+    <a href="Shop.dc.html" style="color:var(--color-ink)">Continue shopping</a>
+  </header>
+
+  <section style="padding:40px 48px;max-width:760px;margin:0 auto">
+    <h1 style="font-family:var(--font-display);font-weight:700;font-size:var(--text-display-l);color:var(--color-ink);margin:0 0 28px">Your cart</h1>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
+        <div style="display:flex;gap:16px;align-items:center;border-bottom:1px solid var(--color-border);padding-bottom:20px">
+          <image-slot id="{{ it.slotId }}" shape="rounded" radius="10" placeholder="{{ it.name }}" style="width:80px;height:80px"></image-slot>
+          <div style="flex:1;font-family:var(--font-body)">
+            <div style="font-weight:var(--weight-medium);color:var(--color-ink)">{{ it.name }}</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:6px">
+              <button onClick="{{ it.dec }}" style="width:26px;height:26px;border-radius:var(--radius-s);border:1px solid var(--color-border);background:#fff;color:var(--color-ink);font-family:var(--font-mono);cursor:pointer;display:flex;align-items:center;justify-content:center">−</button>
+              <span style="font-family:var(--font-mono);font-size:var(--text-body-s);color:var(--color-ink);min-width:16px;text-align:center">{{ it.qty }}</span>
+              <button onClick="{{ it.inc }}" style="width:26px;height:26px;border-radius:var(--radius-s);border:1px solid var(--color-border);background:#fff;color:var(--color-ink);font-family:var(--font-mono);cursor:pointer;display:flex;align-items:center;justify-content:center">+</button>
+            </div>
+          </div>
+          <div style="font-family:var(--font-mono);color:var(--color-ink)">{{ it.lineTotal }}</div>
+          <i data-lucide="x" onClick="{{ it.remove }}" style="width:18px;height:18px;color:var(--color-text-muted);cursor:pointer"></i>
+        </div>
+      </sc-for>
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-body);font-weight:var(--weight-semibold);font-size:var(--text-body-l);padding-top:8px">
+        <span>Subtotal</span>
+        <span style="font-family:var(--font-mono)">{{ subtotal }}</span>
+      </div>
+      <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Button" variant="primary" size="lg" hint-size="auto,52px">Checkout</x-import>
+    </div>
+  </section>
+
+  <footer style="background:var(--color-ink);color:var(--color-canvas);font-family:var(--font-body);margin-top:24px">
+    <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding:56px 40px 40px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <img src="assets/bent-tail-logo-dark.png" alt="Bent Tail" style="height:22px;width:auto">
+        <div style="font-size:var(--text-body-s);opacity:0.7;max-width:280px;line-height:var(--leading-normal)">Precision-printed tabletop accessories, designed and made in our studio.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:var(--text-body-s)">
+        <div style="opacity:0.5;text-transform:uppercase;letter-spacing:.04em;font-size:var(--text-caption);margin-bottom:2px">Shop</div>
+        <span>New releases</span><span>Best sellers</span><span>Sale</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:var(--text-body-s)">
+        <div style="opacity:0.5;text-transform:uppercase;letter-spacing:.04em;font-size:var(--text-caption);margin-bottom:2px">Find us</div>
+        <span>Etsy shop</span><span>Instagram</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:var(--text-body-s)">
+        <div style="opacity:0.5;text-transform:uppercase;letter-spacing:.04em;font-size:var(--text-caption);margin-bottom:2px">Studio</div>
+        <span>About</span><span>Journal</span><span>Contact</span>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.12);padding:18px 40px;display:flex;justify-content:space-between;font-size:var(--text-caption);opacity:0.5">
+      <span>© 2026 Bent Tail</span>
+      <span>Printed to order, ships in 3–5 business days</span>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { if (window.lucide) window.lucide.createIcons(); }
+  componentDidUpdate() { if (window.lucide) window.lucide.createIcons(); }
+  state = {
+    items: [
+      { name: 'Modular Dice Tower', unitPrice: 48, qty: 1, slotId: 'cart-1' },
+      { name: 'Terrain Tile Set', unitPrice: 34, qty: 2, slotId: 'cart-2' },
+    ],
+  };
+  setQty(idx, qty) {
+    if (qty < 1) return;
+    const items = this.state.items.map((it, i) => i === idx ? { ...it, qty } : it);
+    this.setState({ items });
+  }
+  removeItem(idx) {
+    this.setState({ items: this.state.items.filter((_, i) => i !== idx) });
+  }
+  renderVals() {
+    const items = this.state.items.map((it, i) => ({
+      ...it,
+      price: '$' + it.unitPrice.toFixed(2),
+      lineTotal: '$' + (it.unitPrice * it.qty).toFixed(2),
+      inc: () => this.setQty(i, it.qty + 1),
+      dec: () => this.setQty(i, it.qty - 1),
+      remove: () => this.removeItem(i),
+    }));
+    const subtotal = '$' + items.reduce((s, it) => s + it.unitPrice * it.qty, 0).toFixed(2);
+    return { items, subtotal };
+  }
+}
+
+</script>
+</body>
+</html>

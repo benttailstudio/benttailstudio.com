@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/styles.css">
+  <script src="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/_ds_bundle.js"></script>
+  <script src="./image-slot.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    body{margin:0;background:#fff}
+    a{color:var(--color-brand);text-decoration:none}
+    a:hover{color:var(--color-brand-hover, #81A1C1)}
+    .bt-nav-link{cursor:pointer;color:var(--color-ink);transition:color 160ms ease}
+    .bt-nav-link:hover{color:var(--color-brand)}
+  </style>
+</helmet>
+
+<div style="max-width:1280px;margin:0 auto">
+
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid var(--color-border);position:sticky;top:0;background:#fff;z-index:10">
+    <img src="assets/bent-tail-logo.png" alt="Bent Tail" style="height:26px;display:block">
+    <nav style="display:flex;align-items:center;gap:28px;font-family:var(--font-body);font-size:var(--text-body-m);font-weight:var(--weight-medium)">
+      <a class="bt-nav-link" href="Shop.dc.html">Shop</a>
+      <span class="bt-nav-link" style="color:var(--color-brand)">New releases</span>
+      <span class="bt-nav-link">About</span>
+      <span class="bt-nav-link">Journal</span>
+    </nav>
+    <div style="display:flex;align-items:center;gap:18px">
+      <i data-lucide="search" style="width:19px;height:19px;color:var(--color-ink)"></i>
+      <i data-lucide="user" style="width:19px;height:19px;color:var(--color-ink)"></i>
+      <a href="Cart.dc.html" style="position:relative;display:flex">
+        <i data-lucide="shopping-bag" style="width:19px;height:19px;color:var(--color-ink)"></i>
+        <span style="position:absolute;top:-7px;right:-8px;background:var(--color-accent);color:#fff;font-size:10px;font-family:var(--font-mono);width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center">2</span>
+      </a>
+    </div>
+  </header>
+
+  <section style="position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;height:600px;display:flex;align-items:flex-end;margin-top:2px;overflow:hidden">
+    <image-slot id="hero-home" shape="rect" placeholder="Drop a photo of printed accessories on a game table" style="position:absolute;inset:0;width:100%;height:100%;z-index:0"></image-slot>
+    <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(0deg, rgba(46,52,64,0.82) 0%, rgba(46,52,64,0.35) 45%, rgba(46,52,64,0) 75%)"></div>
+    <div style="position:relative;z-index:2;max-width:1280px;width:100%;margin:0 auto;padding:0 40px 64px;display:flex;flex-direction:column;align-items:flex-start;gap:16px">
+      <div style="font-family:var(--font-display);font-weight:800;font-size:var(--text-display-xl);line-height:var(--leading-tight);color:#fff;max-width:640px">Precision-printed for the table.</div>
+      <p style="font-family:var(--font-body);font-size:var(--text-body-l);color:rgba(255,255,255,0.85);margin:0;max-width:480px">3D-printed dice towers, terrain, and organizers, designed and printed in our studio.</p>
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Button" variant="primary" hint-size="auto,48px">Shop new releases</x-import>
+        <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Button" variant="ghost" hint-size="auto,48px">Our story</x-import>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:44px 40px 64px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px">
+      <h2 style="font-family:var(--font-display);font-weight:700;font-size:var(--text-display-m);color:var(--color-ink);margin:0">New releases</h2>
+      <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Button" variant="ghost" size="sm" hint-size="auto,32px">View all</x-import>
+    </div>
+    <div style="margin-bottom:24px">
+      <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Tabs" tabs="{{ categories }}" active="{{ activeCategory }}" onChange="{{ setCategory }}" hint-size="100%,42px"></x-import>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:20px">
+      <sc-for list="{{ filteredProducts }}" as="p" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:9px;cursor:pointer">
+          <div style="position:relative;aspect-ratio:4/5;border-radius:var(--radius-m);overflow:hidden;background:var(--color-surface)">
+            <image-slot id="{{ p.slotId }}" shape="rect" placeholder="{{ p.name }}" style="width:100%;height:100%"></image-slot>
+            <sc-if value="{{ p.badge }}" hint-placeholder-val="{{ true }}">
+              <span style="position:absolute;top:9px;left:9px">
+                <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Badge" tone="{{ p.badgeTone }}" hint-size="auto,20px">{{ p.badge }}</x-import>
+              </span>
+            </sc-if>
+          </div>
+          <div>
+            <div style="font-size:var(--text-body-m);color:var(--color-ink);font-weight:var(--weight-medium)">{{ p.name }}</div>
+            <div style="font-size:var(--text-body-s);color:var(--color-text-muted);font-family:var(--font-mono)">{{ p.price }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <footer style="background:var(--color-ink);color:var(--color-canvas);font-family:var(--font-body);margin-top:8px">
+    <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding:56px 40px 40px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <img src="assets/bent-tail-logo-dark.png" alt="Bent Tail" style="height:22px;width:auto">
+        <div style="font-size:var(--text-body-s);opacity:0.7;max-width:280px;line-height:var(--leading-normal)">Precision-printed tabletop accessories, designed and made in our studio.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:var(--text-body-s)">
+        <div style="opacity:0.5;text-transform:uppercase;letter-spacing:.04em;font-size:var(--text-caption);margin-bottom:2px">Shop</div>
+        <span>New releases</span><span>Best sellers</span><span>Sale</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:var(--text-body-s)">
+        <div style="opacity:0.5;text-transform:uppercase;letter-spacing:.04em;font-size:var(--text-caption);margin-bottom:2px">Find us</div>
+        <span>Etsy shop</span><span>Instagram</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:var(--text-body-s)">
+        <div style="opacity:0.5;text-transform:uppercase;letter-spacing:.04em;font-size:var(--text-caption);margin-bottom:2px">Studio</div>
+        <span>About</span><span>Journal</span><span>Contact</span>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.12);padding:18px 40px;display:flex;justify-content:space-between;font-size:var(--text-caption);opacity:0.5">
+      <span>© 2026 Bent Tail</span>
+      <span>Printed to order, ships in 3–5 business days</span>
+    </div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { activeCategory: 'All' };
+  componentDidMount() {
+    if (window.lucide) window.lucide.createIcons();
+  }
+  componentDidUpdate() {
+    if (window.lucide) window.lucide.createIcons();
+  }
+  renderVals() {
+    const products = [
+      { name: 'Modular Dice Tower', price: '$48.00', badge: 'Sale', badgeTone: 'accent', slotId: 'prod-p1', category: 'Board game accessories' },
+      { name: 'Miniature Display Case', price: '$32.00', badge: null, badgeTone: null, slotId: 'prod-p2', category: 'Board game accessories' },
+      { name: 'Card Organizer Insert', price: '$28.00', badge: null, badgeTone: null, slotId: 'prod-p3', category: 'Board game accessories' },
+      { name: 'Terrain Tile Set', price: '$34.00', badge: 'New', badgeTone: 'success', slotId: 'prod-p4', category: 'Board game accessories' },
+    ];
+    // Category field kept generic (not hardcoded to games) so future lines (e.g. woodworking/garage storage)
+    // can be added as new category entries later without renaming this field or rebranding the site.
+    const categories = [...new Set(products.map(p => p.category))];
+    categories.unshift('All');
+    const activeCategory = this.state.activeCategory;
+    const filteredProducts = activeCategory === 'All' ? products : products.filter(p => p.category === activeCategory);
+    return {
+      products, categories, activeCategory, filteredProducts,
+      setCategory: (c) => this.setState({ activeCategory: c }),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

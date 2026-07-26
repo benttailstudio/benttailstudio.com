@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/styles.css">
+  <script src="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/_ds_bundle.js"></script>
+  <script src="./image-slot.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    body{margin:0;background:var(--color-canvas)}
+    a{color:var(--color-brand);text-decoration:none}
+    .bt-sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius-m);cursor:pointer;font-family:var(--font-body);font-size:var(--text-body-m);transition:background 160ms ease;text-decoration:none;color:inherit}
+    .bt-sidebar-item:hover{background:rgba(255,255,255,0.08)}
+  </style>
+</helmet>
+
+<div style="display:flex;min-height:100vh">
+  <aside style="width:212px;flex-shrink:0;background:var(--color-ink);color:var(--color-canvas);min-height:100vh;padding:22px 14px;display:flex;flex-direction:column;gap:2px">
+    <img src="assets/bent-tail-logo-dark.png" alt="Bent Tail" style="height:22px;margin:2px 8px 24px">
+    <a class="bt-sidebar-item" style="opacity:0.75" href="Seller Dashboard.dc.html"><i data-lucide="layout-dashboard" style="width:17px;height:17px"></i>Overview</a>
+    <a class="bt-sidebar-item" style="opacity:0.75" href="Dashboard Orders.dc.html"><i data-lucide="package" style="width:17px;height:17px"></i>Orders</a>
+    <a class="bt-sidebar-item" style="background:rgba(255,255,255,0.12)" href="Dashboard Products.dc.html"><i data-lucide="shirt" style="width:17px;height:17px"></i>Products</a>
+    <div class="bt-sidebar-item" style="opacity:0.75"><i data-lucide="users" style="width:17px;height:17px"></i>Customers</div>
+    <div class="bt-sidebar-item" style="opacity:0.75"><i data-lucide="settings" style="width:17px;height:17px"></i>Settings</div>
+  </aside>
+
+  <div style="flex:1;display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 28px;border-bottom:1px solid var(--color-border)">
+      <h1 style="font-family:var(--font-display);font-weight:700;font-size:var(--text-display-m);color:var(--color-ink);margin:0">Products</h1>
+      <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Button" variant="accent" size="sm" hint-size="auto,36px">Add product</x-import>
+    </div>
+
+    <div style="padding:24px 28px">
+      <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Card" padded="{{ false }}" hint-size="auto,auto">
+        <div style="display:grid;grid-template-columns:56px 1fr 160px 90px 90px 100px;padding:14px 20px;font-family:var(--font-body);font-size:var(--text-caption);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--color-border)">
+          <span></span><span>Product</span><span>SKU</span><span>Stock</span><span>Price</span><span>Live</span>
+        </div>
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:56px 1fr 160px 90px 90px 100px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--color-border)">
+            <image-slot id="{{ p.slotId }}" shape="rounded" radius="8" placeholder="" style="width:36px;height:36px"></image-slot>
+            <span style="font-family:var(--font-body);color:var(--color-ink)">{{ p.name }}</span>
+            <span style="font-family:var(--font-mono);font-size:var(--text-mono-s);color:var(--color-text-muted)">{{ p.sku }}</span>
+            <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Badge" tone="{{ p.stockTone }}" hint-size="auto,20px">{{ p.stock }}</x-import>
+            <span style="font-family:var(--font-mono);color:var(--color-ink)">{{ p.price }}</span>
+            <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Switch" checked="{{ p.live }}" hint-size="auto,24px"></x-import>
+          </div>
+        </sc-for>
+      </x-import>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { if (window.lucide) window.lucide.createIcons(); }
+  componentDidUpdate() { if (window.lucide) window.lucide.createIcons(); }
+  renderVals() {
+    const raw = [
+      { name: 'Modular Dice Tower', sku: 'BT-DIC-TWR-01', stock: 14, price: '$48.00', live: true },
+      { name: 'Miniature Display Case', sku: 'BT-MIN-CSE-01', stock: 32, price: '$32.00', live: true },
+      { name: 'Card Organizer Insert', sku: 'BT-ORG-CRD-01', stock: 3, price: '$28.00', live: true },
+      { name: 'Terrain Tile Set', sku: 'BT-TER-SET-01', stock: 0, price: '$34.00', live: false },
+      { name: 'Battlements Terrain Set', sku: 'BT-TER-SET-02', stock: 21, price: '$42.00', live: true },
+    ];
+    const products = raw.map((p, i) => ({
+      ...p, slotId: 'dash-prod-' + i,
+      stockTone: p.stock === 0 ? 'danger' : p.stock < 5 ? 'warning' : 'neutral',
+    }));
+    return { products };
+  }
+}
+
+</script>
+</body>
+</html>

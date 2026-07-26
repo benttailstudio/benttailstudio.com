@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bent Tail — Precision-printed for the table</title>
+<meta name="description" content="3D-printed dice towers, terrain, and organizers, designed and printed in our studio.">
+<link rel="stylesheet" href="design-system.css">
+</head>
+<body>
+
+<header class="bt-header">
+  <a href="index.html" aria-label="Bent Tail home">
+    <img src="assets/bent-tail-logo.png" alt="Bent Tail" style="height:26px">
+  </a>
+  <nav class="bt-nav">
+    <a class="bt-nav-link" href="shop.html">Shop</a>
+    <a class="bt-nav-link is-active" href="index.html#new">New releases</a>
+    <a class="bt-nav-link" href="about.html">About</a>
+  </nav>
+  <div style="display:flex;gap:18px;align-items:center">
+    <span class="bt-nav-link" aria-hidden="true">🔍</span>
+  </div>
+</header>
+
+<section class="bt-hero">
+  <div class="bt-container">
+    <h1>Precision-printed for the table.</h1>
+    <p>3D-printed dice towers, terrain, and organizers, designed and printed in our studio.</p>
+    <a class="bt-btn bt-btn--primary" href="shop.html">Shop new releases</a>
+    <a class="bt-btn bt-btn--ghost" href="about.html">Our story</a>
+  </div>
+</section>
+
+<main class="bt-container bt-section" id="new">
+  <div class="bt-section-head">
+    <h2>New releases</h2>
+    <a class="bt-btn bt-btn--ghost" href="shop.html">View all</a>
+  </div>
+
+  <div class="bt-tabs" data-category-tabs data-grid="#product-grid" role="tablist" aria-label="Filter by category">
+    <button class="bt-tab is-active" role="tab" aria-selected="true" data-cat="All">All</button>
+    <button class="bt-tab" role="tab" aria-selected="false" data-cat="Play accessories">Play accessories</button>
+    <button class="bt-tab" role="tab" aria-selected="false" data-cat="Storage">Storage</button>
+    <button class="bt-tab" role="tab" aria-selected="false" data-cat="Travel">Travel</button>
+  </div>
+
+  <div class="bt-grid" id="product-grid" data-product-grid></div>
+</main>
+
+<footer class="bt-footer">
+  <div class="bt-container">
+    <div class="bt-footer-grid">
+      <div class="bt-footer-brand">
+        <img src="assets/bent-tail-logo-dark.png" alt="Bent Tail">
+        <p>Precision-printed tabletop accessories, designed and made in our studio.</p>
+      </div>
+      <div class="bt-footer-col">
+        <span class="bt-col-label">Shop</span>
+        <a href="shop.html">All products</a>
+        <a href="index.html#new">New releases</a>
+      </div>
+      <div class="bt-footer-col">
+        <span class="bt-col-label">Find us</span>
+        <a href="#" data-etsy-shop>Etsy shop</a>
+        <a href="#">Instagram</a>
+      </div>
+      <div class="bt-footer-col">
+        <span class="bt-col-label">Studio</span>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="bt-footer-bottom">
+      <span>&copy; 2026 Bent Tail</span>
+      <span>Printed to order, ships in 3–5 business days</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

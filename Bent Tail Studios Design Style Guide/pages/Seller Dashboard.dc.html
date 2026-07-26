@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/styles.css">
+  <script src="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/_ds_bundle.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    body{margin:0;background:var(--color-canvas)}
+    a{color:var(--color-brand);text-decoration:none}
+    a:hover{color:var(--color-brand-hover, #81A1C1)}
+    .bt-sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius-m);cursor:pointer;font-family:var(--font-body);font-size:var(--text-body-m);transition:background 160ms ease}
+    .bt-sidebar-item:hover{background:rgba(255,255,255,0.08)}
+  </style>
+</helmet>
+
+<div style="display:flex;min-height:100vh">
+
+  <aside style="width:212px;flex-shrink:0;background:var(--color-ink);color:var(--color-canvas);min-height:100vh;padding:22px 14px;display:flex;flex-direction:column;gap:2px">
+    <img src="assets/bent-tail-logo-dark.png" alt="Bent Tail" style="height:22px;margin:2px 8px 24px">
+    <a class="bt-sidebar-item" style="background:rgba(255,255,255,0.12);text-decoration:none;color:inherit" href="Seller Dashboard.dc.html"><i data-lucide="layout-dashboard" style="width:17px;height:17px"></i>Overview</a>
+    <a class="bt-sidebar-item" style="opacity:0.75;text-decoration:none;color:inherit" href="Dashboard Orders.dc.html"><i data-lucide="package" style="width:17px;height:17px"></i>Orders</a>
+    <a class="bt-sidebar-item" style="opacity:0.75;text-decoration:none;color:inherit" href="Dashboard Products.dc.html"><i data-lucide="shirt" style="width:17px;height:17px"></i>Products</a>
+    <div class="bt-sidebar-item" style="opacity:0.75"><i data-lucide="users" style="width:17px;height:17px"></i>Customers</div>
+    <div class="bt-sidebar-item" style="opacity:0.75"><i data-lucide="settings" style="width:17px;height:17px"></i>Settings</div>
+  </aside>
+
+  <div style="flex:1;display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 28px;border-bottom:1px solid var(--color-border)">
+      <h1 style="font-family:var(--font-display);font-weight:700;font-size:var(--text-display-m);color:var(--color-ink);margin:0">Overview</h1>
+      <div style="display:flex;align-items:center;gap:16px">
+        <i data-lucide="bell" style="width:18px;height:18px;color:var(--color-ink-muted)"></i>
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--color-brand-soft)"></div>
+      </div>
+    </div>
+
+    <div style="padding:24px 28px;display:flex;flex-direction:column;gap:20px">
+      <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:14px">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+          <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Card" hint-size="auto,auto">
+            <div style="font-family:var(--font-body);font-size:var(--text-body-s);color:var(--color-text-muted);margin-bottom:6px">{{ s.label }}</div>
+            <div style="font-family:var(--font-mono);font-size:26px;color:var(--color-ink)">{{ s.value }}</div>
+            <div style="font-family:var(--font-body);font-size:var(--text-caption);color:{{ s.changeColor }};margin-top:3px">{{ s.change }} vs last week</div>
+          </x-import>
+        </sc-for>
+      </div>
+
+      <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Card" padded="{{ false }}" hint-size="auto,auto">
+        <div style="padding:16px 18px;font-family:var(--font-display);font-weight:600;color:var(--color-ink);border-bottom:1px solid var(--color-border)">Recent orders</div>
+        <sc-for list="{{ recent }}" as="r" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:118px 88px 1fr 108px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--color-border);font-family:var(--font-body);font-size:var(--text-body-s)">
+            <span style="font-family:var(--font-mono);color:var(--color-ink)">{{ r.id }}</span>
+            <span style="color:var(--color-text-muted)">{{ r.chan }}</span>
+            <span style="color:var(--color-ink)">{{ r.name }}</span>
+            <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Badge" tone="{{ r.tone }}" hint-size="auto,20px">{{ r.status }}</x-import>
+          </div>
+        </sc-for>
+      </x-import>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    if (window.lucide) window.lucide.createIcons();
+  }
+  componentDidUpdate() {
+    if (window.lucide) window.lucide.createIcons();
+  }
+  renderVals() {
+    return {
+      stats: [
+        { label: 'Sales today', value: '$412.00', change: '+12%', changeColor: 'var(--color-success)' },
+        { label: 'Orders today', value: '9', change: '+3', changeColor: 'var(--color-success)' },
+        { label: 'Etsy orders (7d)', value: '38', change: '+6%', changeColor: 'var(--color-success)' },
+        { label: 'Website orders (7d)', value: '21', change: '-2%', changeColor: 'var(--color-danger)' },
+      ],
+      recent: [
+        { id: 'BT-10482', chan: 'Website', name: 'Modular Dice Tower ×2', status: 'Paid', tone: 'success' },
+        { id: 'BT-10481', chan: 'Etsy', name: 'Miniature Display Case', status: 'Fulfilled', tone: 'brand' },
+        { id: 'BT-10480', chan: 'Website', name: 'Terrain Tile Set', status: 'Refunded', tone: 'danger' },
+        { id: 'BT-10479', chan: 'Etsy', name: 'Card Organizer Insert ×3', status: 'Paid', tone: 'success' },
+      ],
+    };
+  }
+}
+
+</script>
+</body>
+</html>

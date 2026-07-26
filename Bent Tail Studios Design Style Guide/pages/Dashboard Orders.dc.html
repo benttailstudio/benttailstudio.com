@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/styles.css">
+  <script src="_ds/bent-tail-design-system-c4b81495-0bac-40df-a66e-3776df930fd1/_ds_bundle.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    body{margin:0;background:var(--color-canvas)}
+    a{color:var(--color-brand);text-decoration:none}
+    .bt-sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius-m);cursor:pointer;font-family:var(--font-body);font-size:var(--text-body-m);transition:background 160ms ease;text-decoration:none;color:inherit}
+    .bt-sidebar-item:hover{background:rgba(255,255,255,0.08)}
+  </style>
+</helmet>
+
+<div style="display:flex;min-height:100vh">
+  <aside style="width:212px;flex-shrink:0;background:var(--color-ink);color:var(--color-canvas);min-height:100vh;padding:22px 14px;display:flex;flex-direction:column;gap:2px">
+    <img src="assets/bent-tail-logo-dark.png" alt="Bent Tail" style="height:22px;margin:2px 8px 24px">
+    <a class="bt-sidebar-item" style="opacity:0.75" href="Seller Dashboard.dc.html"><i data-lucide="layout-dashboard" style="width:17px;height:17px"></i>Overview</a>
+    <a class="bt-sidebar-item" style="background:rgba(255,255,255,0.12)" href="Dashboard Orders.dc.html"><i data-lucide="package" style="width:17px;height:17px"></i>Orders</a>
+    <a class="bt-sidebar-item" style="opacity:0.75" href="Dashboard Products.dc.html"><i data-lucide="shirt" style="width:17px;height:17px"></i>Products</a>
+    <div class="bt-sidebar-item" style="opacity:0.75"><i data-lucide="users" style="width:17px;height:17px"></i>Customers</div>
+    <div class="bt-sidebar-item" style="opacity:0.75"><i data-lucide="settings" style="width:17px;height:17px"></i>Settings</div>
+  </aside>
+
+  <div style="flex:1;display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 28px;border-bottom:1px solid var(--color-border)">
+      <h1 style="font-family:var(--font-display);font-weight:700;font-size:var(--text-display-m);color:var(--color-ink);margin:0">Orders</h1>
+      <div style="display:flex;align-items:center;gap:16px">
+        <i data-lucide="bell" style="width:18px;height:18px;color:var(--color-ink-muted)"></i>
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--color-brand-soft)"></div>
+      </div>
+    </div>
+
+    <div style="padding:24px 28px;display:flex;flex-direction:column;gap:20px">
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+          <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Card" elevation="s" hint-size="auto,auto">
+            <div style="font-family:var(--font-body);font-size:var(--text-caption);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">{{ s.label }}</div>
+            <div style="font-family:var(--font-mono);font-size:var(--text-display-s);color:var(--color-ink)">{{ s.value }}</div>
+          </x-import>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+        <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Tabs" tabs="{{ channels }}" active="{{ activeChannel }}" onChange="{{ setChannel }}" hint-size="auto,42px"></x-import>
+        <div style="position:relative;width:240px">
+          <i data-lucide="search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--color-text-muted)"></i>
+          <input value="{{ query }}" onChange="{{ onQueryChange }}" placeholder="Search orders or items" style="width:100%;box-sizing:border-box;padding:9px 12px 9px 34px;border-radius:var(--radius-m);border:1px solid var(--color-border);font-family:var(--font-body);font-size:var(--text-body-s);color:var(--color-ink)"/>
+        </div>
+      </div>
+
+      <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Card" padded="{{ false }}" elevation="s" hint-size="auto,auto">
+        <div style="display:grid;grid-template-columns:120px 90px 1fr 90px 120px;padding:10px 20px;font-family:var(--font-body);font-size:var(--text-caption);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.04em">
+          <span>Order</span><span>Channel</span><span>Items</span><span>Total</span><span>Status</span>
+        </div>
+        <sc-for list="{{ shown }}" as="o" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:120px 90px 1fr 90px 120px;align-items:center;padding:14px 20px;border-top:1px solid var(--color-border);font-family:var(--font-body);font-size:var(--text-body-s);transition:background 120ms ease" style-hover="background:var(--color-surface-sunken)">
+            <span style="font-family:var(--font-mono);color:var(--color-ink)">{{ o.id }}</span>
+            <span style="color:var(--color-text-muted)">{{ o.chan }}</span>
+            <span style="color:var(--color-ink)">{{ o.name }}</span>
+            <span style="font-family:var(--font-mono);color:var(--color-ink)">{{ o.total }}</span>
+            <x-import component-from-global-scope="BentTailDesignSystem_c4b814.Badge" tone="{{ o.tone }}" hint-size="auto,20px">{{ o.status }}</x-import>
+          </div>
+        </sc-for>
+        <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:32px 20px;text-align:center;font-family:var(--font-body);font-size:var(--text-body-s);color:var(--color-text-muted)">No orders match your search.</div>
+        </sc-if>
+      </x-import>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { activeChannel: 'All', query: '' };
+  componentDidMount() { if (window.lucide) window.lucide.createIcons(); }
+  componentDidUpdate() { if (window.lucide) window.lucide.createIcons(); }
+  renderVals() {
+    const orders = [
+      { id: 'BT-10482', chan: 'Website', name: 'Modular Dice Tower ×2', total: '$96.00', status: 'Paid', tone: 'success' },
+      { id: 'BT-10481', chan: 'Etsy', name: 'Miniature Display Case', total: '$32.00', status: 'Fulfilled', tone: 'brand' },
+      { id: 'BT-10480', chan: 'Website', name: 'Battlements Terrain Set', total: '$42.00', status: 'Refunded', tone: 'danger' },
+      { id: 'BT-10479', chan: 'Etsy', name: 'Card Organizer ×3', total: '$84.00', status: 'Paid', tone: 'success' },
+      { id: 'BT-10478', chan: 'Etsy', name: 'Dual-Chamber Dice Tower', total: '$54.00', status: 'Fulfilled', tone: 'brand' },
+      { id: 'BT-10477', chan: 'Website', name: 'Stacking Miniature Trays', total: '$26.00', status: 'Pending', tone: 'warning' },
+    ];
+    const channels = ['All', 'Website', 'Etsy'];
+    const { activeChannel, query } = this.state;
+    const q = query.trim().toLowerCase();
+    const shown = orders.filter(o =>
+      (activeChannel === 'All' || o.chan === activeChannel) &&
+      (!q || o.id.toLowerCase().includes(q) || o.name.toLowerCase().includes(q))
+    );
+    const stats = [
+      { label: 'Total orders', value: String(orders.length) },
+      { label: 'Revenue', value: '$' + orders.reduce((s, o) => s + parseFloat(o.total.replace('$','')), 0).toFixed(2) },
+      { label: 'Pending', value: String(orders.filter(o => o.status === 'Pending').length) },
+      { label: 'Refunded', value: String(orders.filter(o => o.status === 'Refunded').length) },
+      { label: 'New customers this week', value: '9' },
+    ];
+    return {
+      channels, activeChannel, shown, stats, query, noResults: shown.length === 0,
+      setChannel: (c) => this.setState({ activeChannel: c }),
+      onQueryChange: (e) => this.setState({ query: e.target.value }),
+    };
+  }
+}
+
+</script>
+</body>
+</html>
